@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư viện ảnh tương tác chuẩn Accessibility</title>
+    
+    <style>
+        /* Phong cách tổng thể cho trang web */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            color: #333;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        /* Thứ tự tiêu đề chuẩn h1 -> h2, không nhảy cóc để đạt chuẩn WAVE */
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-weight: normal;
+            margin-top: 0;
+        }
+
+        /* Khu vực hiển thị ảnh lớn */
+        #image-display {
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            margin: 0 auto 30px auto;
+            border: 5px solid #34495e;
+            border-radius: 8px;
+            background-color: #bdc3c7;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            transition: background-image 0.3s ease-in-out;
+        }
+
+        /* Khu vực chứa 6 ảnh nhỏ bên dưới */
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Định dạng cho từng ảnh nhỏ */
+        .preview {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border: 3px solid #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        /* Hiệu ứng đường viền rõ ràng khi di chuột hoặc khi dùng phím TAB (Focus) */
+        .preview:hover, .preview:focus {
+            transform: scale(1.05);
+            border-color: #3498db;
+            outline: 3px solid #2980b9; /* Đường viền hỗ trợ người dùng dùng bàn phím */
+        }
+    </style>
+</head>
+
+<body onload="addTabIndex()">
+
+    <header>
+        <h1>Thư viện ảnh thiên nhiên</h1>
+        <h2>Di chuột qua ảnh hoặc nhấn phím <strong>TAB</strong> để điều hướng</h2>
+    </header>
+
+    <main>
+        <div id="image-display">
+            Rê chuột hoặc dùng phím Tab vào ảnh phía dưới để xem...
+        </div>
+
+        <div class="gallery">
+            <img class="preview" 
+                 src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=500" 
+                 alt="Thung lũng Yosemite mờ sương với dòng sông uốn lượn"
+                 onmouseover="upDate(this)" onmouseleave="unDo()" 
+                 onfocus="upDate(this)" onblur="unDo()">
+
+            <img class="preview" 
+                 src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500" 
+                 alt="Cánh đồng xanh ngát dưới ánh bình minh và sương sớm"
+                 onmouseover="upDate(this)" onmouseleave="unDo()" 
+                 onfocus="upDate(this)" onblur="unDo()">
+
+            <img class="preview" 
+                 src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=500" 
+                 alt="Cây cầu gỗ rêu phong bắc qua con suối nhỏ trong rừng nguyên sinh"
+                 onmouseover="upDate(this)" onmouseleave="unDo()" 
+                 onfocus="upDate(this)" onblur="unDo()">
+
+            <img class="preview" 
+                 src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500" 
+                 alt="Ánh nắng mặt trời xuyên qua những tán cây cổ thụ trong rừng sâu"
+                 onmouseover="upDate(this)" onmouseleave="unDo()" 
+                 onfocus="upDate(this)" onblur="unDo()">
+
+            <img class="preview" 
+                 src="https://images.unsplash.com/photo-1472214222541-d510753a8707?w=500" 
+                 alt="Dòng sông phẳng lặng phản chiếu rặng núi đá vôi hùng vĩ"
+                 onmouseover="upDate(this)" onmouseleave="unDo()" 
+                 onfocus="upDate(this)" onblur="unDo()">
+
+            <img class="preview" 
+                 src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500" 
+                 alt="Chiếc thuyền gỗ neo đậu trên hồ nước xanh ngọc bích tại dãy Alps"
+                 onmouseover="upDate(this)" onmouseleave="unDo()" 
+                 onfocus="upDate(this)" onblur="unDo()">
+        </div>
+    </main>
+
+    <script>
+        // Hàm cập nhật ảnh lớn khi hover hoặc focus bằng phím TAB
+        function upDate(previewPic) {
+            let displayDiv = document.getElementById("image-display");
+            
+            // Thay đổi hình nền của ô hiển thị bằng đường dẫn của ảnh nhỏ
+            displayDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+            
+            // Thay đổi nội dung chữ bằng thuộc tính alt của ảnh nhỏ để hỗ trợ Accessibility
+            displayDiv.innerHTML = previewPic.alt;
+        }
+
+        // Hàm khôi phục lại trạng thái ban đầu khi rời chuột hoặc hết focus (blur)
+        function unDo() {
+            let displayDiv = document.getElementById("image-display");
+            
+            // Xóa hình nền
+            displayDiv.style.backgroundImage = "url('')";
+            
+            // Đặt lại dòng chữ hướng dẫn ban đầu
+            displayDiv.innerHTML = "Rê chuột hoặc dùng phím Tab vào ảnh phía dưới để xem...";
+        }
+
+        // Bước 9: Hàm tự động thêm thuộc tính tabindex cho các hình ảnh khi trang web tải xong
+        function addTabIndex() {
+            // 9.a: In thông báo ra Console kiểm tra xem sự kiện onload có chạy không
+            console.log("Trang web đã tải thành công! Bắt đầu cấu hình thuộc tính tabindex tự động...");
+
+            // 9.b: Lấy toàn bộ danh sách các ảnh có class 'preview'
+            let images = document.querySelectorAll(".preview");
+
+            // Chạy vòng lặp qua từng bức ảnh trong danh sách
+            for (let i = 0; i < images.length; i++) {
+                // 9.c: Thêm thuộc tính tabindex="0" vào từng thẻ ảnh để có thể tương tác bằng phím TAB
+                images[i].setAttribute("tabindex", "0");
+            }
+            
+            console.log("Đã thêm thuộc tính tabindex='0' thành công cho " + images.length + " bức ảnh.");
+        }
+    </script>
+</body>
+</html>
